@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barista Portfolio</title>
+
+    <!-- Google Fonts: Playfair Display for headings & Inter for body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#f7f3ee',
+                        espresso: '#3e2723',
+                        coffee: '#6f4e37',
+                        caramel: '#c89f78',
+                        latte: '#e0d5c1',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Subtle Custom Styles for Polish -->
+    <style>
+        body {
+            background-color: #f7f3ee;
+            color: #3e2723;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-caramel selection:text-white">
+
+    <!-- Navigation Bar -->
+    <nav
+        class="fixed top-0 left-0 right-0 z-50 bg-espresso/90 backdrop-blur-md text-cream border-b border-white/10 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="font-serif text-xl sm:text-2xl font-semibold tracking-wide flex items-center gap-2">
+                <!-- Inline Coffee Cup Icon -->
+                <svg class="w-6 h-6 text-caramel" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 1v3M10 1v3M14 1v3"></path>
+                </svg>
+                <span>My Coffee Space</span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide">
+                <a href="#about" class="hover:text-caramel transition-colors">Specialties</a>
+                <a href="#skills" class="hover:text-caramel transition-colors">Skills</a>
+                <a href="#gallery" class="hover:text-caramel transition-colors">Gallery</a>
+                <a href="#contact"
+                    class="px-4 py-2 rounded-full bg-caramel text-espresso font-semibold hover:bg-white transition-colors">Get
+                    in Touch</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn"
+                class="md:hidden p-2 rounded-lg text-cream hover:bg-white/10 focus:outline-none"
+                aria-label="Toggle Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-espresso border-t border-white/10 px-4 pt-2 pb-4 space-y-2 text-center">
+            <a href="#about" class="block py-2 text-cream hover:text-caramel">Specialties</a>
+            <a href="#skills" class="block py-2 text-cream hover:text-caramel">Skills</a>
+            <a href="#gallery" class="block py-2 text-cream hover:text-caramel">Gallery</a>
+            <a href="#contact" class="block py-2 text-caramel font-semibold">Get in Touch</a>
+        </div>
+    </nav>
+
+    <!-- Hero / Header Section -->
+    <header class="relative min-h-[85vh] flex items-center justify-center text-center px-4 pt-16 overflow-hidden">
+        <!-- Background Image with Dark Espresso Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="./images/swan_image.jpeg" alt="Espresso pouring in a warm coffee shop"
+                onerror="this.src='https://placehold.co/1920x1080/3e2723/f7f3ee?text=Warm+Espresso+Bar'"
+                class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-b from-espresso/80 via-espresso/70 to-espresso/90"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-3xl mx-auto text-cream py-12">
+            <span class="inline-block uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold text-caramel mb-4">
+                Specialty Coffee &amp; Hospitality
+            </span>
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-6 drop-shadow-sm">
+                Welcome to My Coffee Space
+            </h1>
+            <p class="text-base sm:text-lg md:text-xl text-cream/90 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+                Crafting quality espresso &amp; exceptional customer experiences.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#gallery"
+                    class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-caramel text-espresso font-semibold shadow-lg hover:bg-white transition-all duration-300 transform hover:-translate-y-0.5">
+                    View Gallery
+                </a>
+                <a href="#contact"
+                    class="w-full sm:w-auto px-8 py-3.5 rounded-full border-2 border-cream/70 text-cream font-semibold hover:bg-cream hover:text-espresso transition-all duration-300">
+                    Get in Touch
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- About / Specialties Section -->
+        <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">
+                <!-- Profile / Barista Photo (Replace src with your own photo) -->
+                <div class="relative group">
+                    <div
+                        class="absolute -inset-2 sm:-inset-3 bg-caramel/25 rounded-3xl transform rotate-2 transition-transform duration-300 group-hover:rotate-1">
+                    </div>
+                    <img src="./images/3_grouphead_art.jpg" alt="Barista pouring latte art"
+                        onerror="this.src='https://placehold.co/800x900/6f4e37/f7f3ee?text=Barista+Photo'"
+                        class="relative w-full h-[800px] sm:h-[800px] object-cover rounded-2xl shadow-xl">
+                </div>
+
+                <!-- Specialties -->
+                <div class="space-y-6">
+                    <div>
+                        <span class="text-caramel font-semibold uppercase tracking-widest text-xs">About &amp;
+                            Craft</span>
+                        <h2
+                            class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2 pb-4 border-b-2 border-latte">
+                            Specialties
+                        </h2>
+                    </div>
+                    <p class="text-base sm:text-lg text-coffee leading-relaxed">
+                        I am a dedicated barista proficient in <strong class="text-espresso">pour-overs</strong> and
+                        <strong class="text-espresso">manual espresso machines</strong>. Every cup is an opportunity to
+                        balance technical precision with warm hospitality.
+                    </p>
+                    <p class="text-base text-coffee/90 leading-relaxed">
+                        Whether dialing in a bright single-origin roast at opening or keeping a fast-paced morning rush
+                        running smoothly, I focus on consistency, cleanliness, and creating a welcoming café atmosphere
+                        where every guest feels at home.
+                    </p>
+
+                    <!-- Quick Highlights -->
+                    <div class="grid grid-cols-2 gap-4 pt-2">
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-latte/60">
+                            <p class="font-serif text-2xl font-bold text-coffee">Manual</p>
+                            <p class="text-xs sm:text-sm text-espresso/75 mt-1">Espresso &amp; Dialing-In</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-latte/60">
+                            <p class="font-serif text-2xl font-bold text-coffee">Filter</p>
+                            <p class="text-xs sm:text-sm text-espresso/75 mt-1">Precision Pour-Overs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barista Skills Section -->
+        <section id="skills" class="py-16 sm:py-24 bg-white border-y border-latte/60 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                    <span class="text-caramel font-semibold uppercase tracking-widest text-xs">What I Bring to the
+                        Bar</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2">
+                        Barista Skills
+                    </h2>
+                    <p class="text-coffee/80 mt-3 text-sm sm:text-base">
+                        Combining craft coffee knowledge with reliable front-of-house service.
+                    </p>
+                </div>
+
+                <!-- Skills Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Skill Card 1 -->
+                    <div
+                        class="bg-cream rounded-2xl p-6 shadow-sm border border-latte/70 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-espresso text-caramel flex items-center justify-center mb-5 shadow-sm">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-espresso mb-2">
+                            Espresso Extraction &amp; Dialing-In
+                        </h3>
+                        <p class="text-sm text-coffee/90 leading-relaxed">
+                            Calibrating grind size, dose, yield, and extraction time daily for balanced, syrupy shots.
+                        </p>
+                    </div>
+
+                    <!-- Skill Card 2 -->
+                    <div
+                        class="bg-cream rounded-2xl p-6 shadow-sm border border-latte/70 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-espresso text-caramel flex items-center justify-center mb-5 shadow-sm">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-espresso mb-2">
+                            Microfoam Texturing &amp; Latte Art
+                        </h3>
+                        <p class="text-sm text-coffee/90 leading-relaxed">
+                            Silky steamed milk for dairy and plant-based drinks poured cleanly into classic latte art
+                            patterns.
+                        </p>
+                    </div>
+
+                    <!-- Skill Card 3 -->
+                    <div
+                        class="bg-cream rounded-2xl p-6 shadow-sm border border-latte/70 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-espresso text-caramel flex items-center justify-center mb-5 shadow-sm">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-espresso mb-2">
+                            POS Systems &amp; Cash Handling
+                        </h3>
+                        <p class="text-sm text-coffee/90 leading-relaxed">
+                            Fast, accurate order entry, register reconciliation, and friendly point-of-sale guest
+                            interaction.
+                        </p>
+                    </div>
+
+                    <!-- Skill Card 4 -->
+                    <div
+                        class="bg-cream rounded-2xl p-6 shadow-sm border border-latte/70 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-espresso text-caramel flex items-center justify-center mb-5 shadow-sm">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-espresso mb-2">
+                            Speed of Service &amp; Cleanliness
+                        </h3>
+                        <p class="text-sm text-coffee/90 leading-relaxed">
+                            Thriving under peak-hour rushes while maintaining spotless equipment, bar workflow, and food
+                            safety.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo Gallery Section -->
+        <!-- TIP: Swap any of the `src="..."` URLs below with your own coffee photos! -->
+        <section id="gallery" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                <span class="text-caramel font-semibold uppercase tracking-widest text-xs">Portfolio Highlights</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2">
+                    Coffee Gallery
+                </h2>
+                <p class="text-coffee/80 mt-3 text-sm sm:text-base">
+                    A showcase of latte art, manual espresso pours, and daily café moments.
+                </p>
+            </div>
+
+            <!-- Responsive Photo Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gallery Item 1 -->
+                <figure class="group relative overflow-hidden rounded-2xl shadow-md bg-white">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="./images/china_cup_latte_art.jpeg" alt="Silky latte art rosetta"
+                            onerror="this.src='https://placehold.co/800x600/6f4e37/f7f3ee?text=Latte+Art'"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <figcaption class="p-4 border-t border-latte/50">
+                        <h3 class="font-serif font-semibold text-espresso">Signature Latte Art</h3>
+                        <p class="text-xs text-coffee/80 mt-1">Velvety microfoam poured fresh to order</p>
+                    </figcaption>
+                </figure>
+
+                <!-- Gallery Item 2 -->
+                <figure class="group relative overflow-hidden rounded-2xl shadow-md bg-white">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="./images/nono_cup.jpeg" alt="Fresh espresso shot with golden crema"
+                            onerror="this.src='https://placehold.co/800x600/3e2723/f7f3ee?text=Espresso+Extraction'"
+                            class="w-full h-full object-cover transition-transform duration-50 group-hover:scale-150">
+                    </div>
+                    <figcaption class="p-4 border-t border-latte/50">
+                        <h3 class="font-serif font-semibold text-espresso">Espresso Extraction</h3>
+                        <p class="text-xs text-coffee/80 mt-1">Rich, balanced crema &amp; dialed-in sweetness</p>
+                    </figcaption>
+                </figure>
+
+                <!-- Gallery Item 3 -->
+                <figure class="group relative overflow-hidden rounded-2xl shadow-md bg-white">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="./images/wall_display.jpeg" alt="cafe wall showing grinders"
+                            onerror="this.src='https://placehold.co/800x600/c89f78/3e2723?text=Cafe+Atmosphere'"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <figcaption class="p-4 border-t border-latte/50">
+                        <h3 class="font-serif font-semibold text-espresso">Café Atmosphere</h3>
+                        <p class="text-xs text-coffee/80 mt-1">Warm service &amp; memorable guest moments</p>
+                    </figcaption>
+                </figure>
+
+                <!-- Gallery Item 4 -->
+                <figure class="group relative overflow-hidden rounded-2xl shadow-md bg-white">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="./images/pour_over.jpeg" alt="Freshly brewed coffee"
+                            onerror="this.src='https://placehold.co/800x600/6f4e37/f7f3ee?text=Pour-Over+Brew'"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <figcaption class="p-4 border-t border-latte/50">
+                        <h3 class="font-serif font-semibold text-espresso">Manual Pour-Over</h3>
+                        <p class="text-xs text-coffee/80 mt-1">Precision brewing for single-origin beans</p>
+                    </figcaption>
+                </figure>
+
+                <!-- Gallery Item 5 -->
+                <figure class="group relative overflow-hidden rounded-2xl shadow-md bg-white">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="./images/groupheads.jpeg" alt="showing 3 groupheads from beans, grind and latte art"
+                            onerror="this.src='https://placehold.co/800x600/3e2723/f7f3ee?text=Cappuccino'"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <figcaption class="p-4 border-t border-latte/50">
+                        <h3 class="font-serif font-semibold text-espresso">Morning Cappuccino</h3>
+                        <p class="text-xs text-coffee/80 mt-1">Classic ratio with crisp texture</p>
+                    </figcaption>
+                </figure>
+
+                <!-- Gallery Item 6 -->
+                <figure class="group relative overflow-hidden rounded-2xl shadow-md bg-white">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="./images/ice_coffee.jpeg" alt="Iced latte with swirling milk"
+                            onerror="this.src='https://placehold.co/800x600/c89f78/3e2723?text=Iced+Coffee'"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <figcaption class="p-4 border-t border-latte/50">
+                        <h3 class="font-serif font-semibold text-espresso">Cold &amp; Iced Beverages</h3>
+                        <p class="text-xs text-coffee/80 mt-1">Smooth iced lattes crafted for warm days</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <!-- Contact / Footer Section -->
+    <footer id="contact" class="bg-espresso text-cream py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-caramel font-semibold uppercase tracking-widest text-xs">Let's Connect</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">
+                    Get in Touch
+                </h2>
+                <p class="text-cream/80 mt-3 text-base sm:text-lg max-w-xl mx-auto">
+                    Contact me for coffee catering or hiring inquiries.
+                </p>
+            </div>
+
+            <!-- Simple Contact Form -->
+            <form id="contact-form"
+                class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 sm:p-8 space-y-5 shadow-xl">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-cream/90 mb-1.5">Your Name</label>
+                        <input type="text" id="name" required placeholder="Alex Morgan"
+                            class="w-full px-4 py-3 rounded-xl bg-espresso/70 border border-white/15 text-cream placeholder-cream/40 focus:outline-none focus:ring-2 focus:ring-caramel">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-cream/90 mb-1.5">Email Address</label>
+                        <input type="email" id="email" required placeholder="alex@example.com"
+                            class="w-full px-4 py-3 rounded-xl bg-espresso/70 border border-white/15 text-cream placeholder-cream/40 focus:outline-none focus:ring-2 focus:ring-caramel">
+                    </div>
+                </div>
+                <div>
+                    <label for="message" class="block text-sm font-medium text-cream/90 mb-1.5">Message</label>
+                    <textarea id="message" rows="4" required
+                        placeholder="Tell me about your café, event, or catering needs..."
+                        class="w-full px-4 py-3 rounded-xl bg-espresso/70 border border-white/15 text-cream placeholder-cream/40 focus:outline-none focus:ring-2 focus:ring-caramel"></textarea>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                    <button type="submit"
+                        class="w-full sm:w-auto px-8 py-3 rounded-full bg-caramel text-espresso font-semibold hover:bg-white transition-colors duration-300 shadow-md">
+                        Send Inquiry
+                    </button>
+                    <p class="text-xs text-cream/60">
+                        Or email directly at <a href="mailto:hello@mycoffeespace.com"
+                            class="text-caramel hover:underline">hello@mycoffeespace.com</a>
+                    </p>
+                </div>
+
+                <!-- Confirmation Message Box (Replaces alert) -->
+                <div id="form-success"
+                    class="hidden mt-4 p-4 rounded-xl bg-emerald-900/60 border border-emerald-500/40 text-emerald-100 text-sm text-center">
+                    Thank you for reaching out! Your message has been received. I will get back to you soon.
+                </div>
+            </form>
+
+            <!-- Bottom Copyright Bar -->
+            <div class="mt-12 pt-8 border-t border-white/10 text-center text-xs sm:text-sm text-cream/60">
+                <p>&copy; 2026 My Coffee Space &middot; Barista Portfolio</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Toggle mobile navigation menu
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is tapped
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Handle contact form submission without alert()
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+
+        contactForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            formSuccess.classList.remove('hidden');
+            contactForm.reset();
+
+            // Automatically hide confirmation message after 6 seconds
+            setTimeout(() => {
+                formSuccess.classList.add('hidden');
+            }, 6000);
+        });
+    </script>
+</body>
